@@ -14,46 +14,46 @@ public class AdminService {
 		this.msgCallBack = msgCallBack;
 	}
 	
-	//Ìí¼ÓÔ±¹¤
+	//ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½
 	public void addEmployee(Employee employee,String socketKey) {
-		netWork.send("Ìí¼ÓÔ±¹¤ÐÅÏ¢",socketKey);
+		netWork.send("ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½Ï¢",socketKey);
 		String response1 = netWork.clientRead(socketKey);
-		print("·þÎñÆ÷³É¹¦½ÓÊÕµ½"+response1+"ÇëÇó");
+		print("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½ï¿½Õµï¿½"+response1+"ï¿½ï¿½ï¿½ï¿½");
 		String e_info = employee.toString();
 		netWork.send(e_info, socketKey);
 		String response2 = netWork.clientRead(socketKey);
-		if(response2.contains("Ô±¹¤idÒÑ¾­±»Ê¹ÓÃ")) {
+		if(response2.contains("Ô±ï¿½ï¿½idï¿½Ñ¾ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½")) {
 			msgCallBack.addEmployeeFalied(response2);
-		}else if(response2.contains("Ô±¹¤ÕËºÅÒÑ¾­±»Ê¹ÓÃ")) {
+		}else if(response2.contains("Ô±ï¿½ï¿½ï¿½Ëºï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½")) {
 			msgCallBack.addEmployeeFalied(response2);
-		}else if(response2.contains("³É¹¦")) {
+		}else if(response2.contains("ï¿½É¹ï¿½")) {
 			msgCallBack.addEmployeeSuccess(response2);
-		}else if(response2.contains("Ê§°Ü")) {
+		}else if(response2.contains("Ê§ï¿½ï¿½")) {
 			msgCallBack.addEmployeeFalied(response2);
-		}else if(response2.contains("Êý¾Ý¸ñÊ½")) {
+		}else if(response2.contains("ï¿½ï¿½ï¿½Ý¸ï¿½Ê½")) {
 			msgCallBack.addEmployeeFalied(response2);
 		}
 	}
 	
-	//²é¿´Ä³Ô±¹¤µÄ¿¼ÇÚÍ³¼Æ
+	//ï¿½é¿´Ä³Ô±ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½Í³ï¿½ï¿½
 	public void viewAllInfo(String e_name,String month,String socketKey) {
-		//Ê×ÏÈÏò·þÎñÆ÷·¢ËÍÇëÇóÖ¸Áî
-		netWork.send("²é¿´Ô±¹¤¿¼ÇÚÍ³¼Æ", socketKey);
-		//½ÓÊÕ·þÎñÆ÷·´À¡
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
+		netWork.send("ï¿½é¿´Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½", socketKey);
+		//ï¿½ï¿½ï¿½Õ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		String response1 = netWork.clientRead(socketKey);
-		print("·þÎñÆ÷³É¹¦½ÓÊÕµ½" + response1 + "ÇëÇó");;
-		//½«ÕËºÅÓë²éÑ¯ÈÕÆÚºÏ²¢
+		print("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½ï¿½Õµï¿½" + response1 + "ï¿½ï¿½ï¿½ï¿½");;
+		//ï¿½ï¿½ï¿½Ëºï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ÚºÏ²ï¿½
 		String sendInfo = e_name+","+month;
-		//½«ÐÅÏ¢·¢ËÍ¸ø·þÎñÆ÷
+		//ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		netWork.send(sendInfo, socketKey);
-		//½ÓÊÕ·þÎñÆ÷µÄ²éÑ¯·´À¡
+		//ï¿½ï¿½ï¿½Õ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä²ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½
 		String response2 = netWork.clientRead(socketKey);
-		if(response2.contains("²éÑ¯Ê§°Ü")) {
+		if(response2.contains("ï¿½ï¿½Ñ¯Ê§ï¿½ï¿½")) {
 			print(response2);
-		}else if(response2.contains("²éÑ¯³É¹¦")) {
+		}else if(response2.contains("ï¿½ï¿½Ñ¯ï¿½É¹ï¿½")) {
 			String[] arr = response2.split(",");
 			print(arr[0]);
-			System.out.println("id         ÈÕÆÚ                               Ô±¹¤id  ÉÏ°à´ò¿¨Ê±¼ä   ×´Ì¬          ÏÂ°à´ò¿¨Ê±¼ä       ×´Ì¬");
+			System.out.println("id         ï¿½ï¿½ï¿½ï¿½                               Ô±ï¿½ï¿½id  ï¿½Ï°ï¿½ï¿½Ê±ï¿½ï¿½   ×´Ì¬          ï¿½Â°ï¿½ï¿½Ê±ï¿½ï¿½       ×´Ì¬");
 			for (int i = 1; i < arr.length; i++) {
 				System.out.println(arr[i]);
 			}
@@ -62,6 +62,56 @@ public class AdminService {
 	
 	public void exit(boolean isRun) {
 	
+	}
+	
+	//ä¿®æ”¹å‘˜å·¥ä¿¡æ¯
+	public void updateEmployee(Employee employee, String socketKey) {
+		netWork.send("ä¿®æ”¹å‘˜å·¥ä¿¡æ¯", socketKey);
+		String response1 = netWork.clientRead(socketKey);
+		print("å‘é€æˆåŠŸï¼Œæ”¶åˆ°" + response1 + "ç¡®è®¤");
+		String e_info = employee.toString();
+		netWork.send(e_info, socketKey);
+		String response2 = netWork.clientRead(socketKey);
+		if (response2.contains("æˆåŠŸ")) {
+			msgCallBack.updateEmployeeSuccess(response2);
+		} else {
+			msgCallBack.updateEmployeeFailed(response2);
+		}
+	}
+	
+	//åˆ é™¤å‘˜å·¥
+	public void deleteEmployee(String employeeId, String socketKey) {
+		netWork.send("åˆ é™¤å‘˜å·¥ä¿¡æ¯", socketKey);
+		String response1 = netWork.clientRead(socketKey);
+		print("å‘é€æˆåŠŸï¼Œæ”¶åˆ°" + response1 + "ç¡®è®¤");
+		netWork.send(employeeId, socketKey);
+		String response2 = netWork.clientRead(socketKey);
+		if (response2.contains("æˆåŠŸ")) {
+			msgCallBack.deleteEmployeeSuccess(response2);
+		} else {
+			msgCallBack.deleteEmployeeFailed(response2);
+		}
+	}
+	
+	//æ‰¹é‡å¯¼å…¥å‘˜å·¥
+	public void batchImportEmployees(String employeesInfo, String socketKey) {
+		netWork.send("æ‰¹é‡å¯¼å…¥å‘˜å·¥", socketKey);
+		String response1 = netWork.clientRead(socketKey);
+		print("å‘é€æˆåŠŸï¼Œæ”¶åˆ°" + response1 + "ç¡®è®¤");
+		netWork.send(employeesInfo, socketKey);
+		String response2 = netWork.clientRead(socketKey);
+		msgCallBack.batchImportResult(response2);
+	}
+	
+	//å¯¼å‡ºè€ƒå‹¤æŠ¥è¡¨
+	public void exportAttendanceReport(String e_name, String month, String socketKey) {
+		netWork.send("å¯¼å‡ºè€ƒå‹¤æŠ¥è¡¨", socketKey);
+		String response1 = netWork.clientRead(socketKey);
+		print("å‘é€æˆåŠŸï¼Œæ”¶åˆ°" + response1 + "ç¡®è®¤");
+		String sendInfo = e_name + "," + month;
+		netWork.send(sendInfo, socketKey);
+		String response2 = netWork.clientRead(socketKey);
+		msgCallBack.exportReportResult(response2);
 	}
 
 	public void print(String str) {

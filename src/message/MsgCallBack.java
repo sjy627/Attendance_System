@@ -3,39 +3,57 @@ package message;
 
 
 public interface MsgCallBack {
-	//------¿Í»§¶ËÓë·şÎñÆ÷----
+	//------ï¿½Í»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½----
 	
-	//¿ªÆô·şÎñÆ÷×´Ì¬
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬
 	public void onCreateServer(boolean ret);
 	
-	//½ÓÊÕsocket×´Ì¬
+	//ï¿½ï¿½ï¿½ï¿½socket×´Ì¬
 	public void onAccept(String ip,int port);
 	
-	//Á¬½Ó·şÎñÆ÷×´Ì¬
+	//ï¿½ï¿½ï¿½Ó·ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬
 	public void onConnecteServer(boolean ret,String myScoketId);
 	
 	
 	
-	//ÆÕÍ¨Ô±¹¤
+	//ï¿½ï¿½Í¨Ô±ï¿½ï¿½
 	
-	//ÆÕÍ¨Ô±¹¤ÉÏ°à´ò¿¨³É¹¦
+	//ï¿½ï¿½Í¨Ô±ï¿½ï¿½ï¿½Ï°ï¿½ò¿¨³É¹ï¿½
 	public void workUpSuccess(boolean ret,String info);
 	
-	//ÆÕÍ¨Ô±¹¤ÉÏ°à´ò¿¨Ê§°Ü
+	//ï¿½ï¿½Í¨Ô±ï¿½ï¿½ï¿½Ï°ï¿½ï¿½Ê§ï¿½ï¿½
 	public void workUpOnFailed(String str);
 	
-	//ÆÕÍ¨Ô±¹¤ÏÂ°à´ò¿¨³É¹¦
+	//ï¿½ï¿½Í¨Ô±ï¿½ï¿½ï¿½Â°ï¿½ò¿¨³É¹ï¿½
 	public void workDownSuccess(boolean ret,String info);
 	
-	//ÆÕÍ¨Ô±¹¤ÏÂ°à´ò¿¨Ê§°Ü
+	//ï¿½ï¿½Í¨Ô±ï¿½ï¿½ï¿½Â°ï¿½ï¿½Ê§ï¿½ï¿½
 	public void workDownOnFailed(String str);
 	
-	//¹ÜÀíÔ±
+	//ï¿½ï¿½ï¿½ï¿½Ô±
 	
-	//Ìí¼ÓÔ±¹¤³É¹¦
+	//ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½É¹ï¿½
 	public void addEmployeeSuccess(String str);
 	
-	//Ìí¼ÓÔ±¹¤Ê§°Ü
+	//æ·»åŠ å‘˜å·¥å¤±è´¥
 	public void addEmployeeFalied(String str);
+	
+	//ä¿®æ”¹å‘˜å·¥æˆåŠŸ
+	public void updateEmployeeSuccess(String str);
+	
+	//ä¿®æ”¹å‘˜å·¥å¤±è´¥
+	public void updateEmployeeFailed(String str);
+	
+	//åˆ é™¤å‘˜å·¥æˆåŠŸ
+	public void deleteEmployeeSuccess(String str);
+	
+	//åˆ é™¤å‘˜å·¥å¤±è´¥
+	public void deleteEmployeeFailed(String str);
+	
+	//æ‰¹é‡å¯¼å…¥å‘˜å·¥ç»“æœ
+	public void batchImportResult(String str);
+	
+	//å¯¼å‡ºæŠ¥è¡¨ç»“æœ
+	public void exportReportResult(String str);
 
 }

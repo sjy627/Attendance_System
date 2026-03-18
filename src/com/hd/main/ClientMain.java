@@ -14,19 +14,6 @@ import com.hd.service.UserService;
 
 import message.Base;
 
-/*
- * ¿Í»§¶Ë
- * 1.Ê¹ÓÃnetworkÁ¬½Ó·şÎñÆ÷(·µ»ØÒ»¸ösocket)
- * 2.Á¬½Ó³É¹¦ºó£¬Á¬½Ó·şÎñÆ÷ÉÏµÄÊı¾İ¿â
- * 3.È»ºóÖ´ĞĞÖ÷³ÌĞò
- * 4.Ñ¡ÔñÉí·İ
- * 5.µÇÂ¼   ---->Generally.login()---->Ïò·şÎñÆ÷ÖĞ·½·¨´«ÈëÊäÈëµÄĞÅÏ¢---->·şÎñÆ÷½ÓÊÕ---->·şÎñÆ÷ÖĞÏòÊı¾İ¿âÖ´ĞĞ²éÑ¯---->·µ»Ø½á¹û
- * 6.×ö³ö¹¦ÄÜÑ¡Ôñ
- * 7.·µ»ØÉÏÒ»Ò³
- * 8.ÍË³ö
- */
-
-//ÓÃÓÚÔËĞĞ¿¼ÇÚÏµÍ³Ö÷³ÌĞò
 public class ClientMain extends Base {
 	private NetWork netWork;
 	private Boolean status = false;
@@ -34,199 +21,222 @@ public class ClientMain extends Base {
 	private int serverPort = 6666;
 	private String socketKey = serverIp + ":" + serverPort;
 
-	// Ö÷·½·¨
 	public static void main(String[] args) {
 		ClientMain clientMain = new ClientMain();
 		clientMain.start();
 	}
 
-	// ÓÃÓÚÆô¶¯¿Í»§¶ËµÄ·½·¨
 	public void start() {
-		// ´´½¨Ò»¸öÍøÂç¹¤¾ßÀà
 		netWork = new NetWork(this);
-		// Á¬½Óµ½·şÎñÆ÷
 		netWork.connectServer(serverIp, serverPort);
-
 	}
 
-	// ×Ô¶¨Òå´òÓ¡·½·¨
 	public void print(String str) {
 		System.out.println("[YTG]" + str);
 	}
 
 	@Override
 	public void onConnecteServer(boolean ret, String myScoketId) {
-		String info = ret ? "Á¬½Ó³É¹¦" : "Á¬½ÓÊ§°Ü";
-		if (info.equals("Á¬½Ó³É¹¦")) {
-			print("·şÎñÆ÷" + info);
+		String info = ret ? "è¿æ¥æˆåŠŸ" : "è¿æ¥å¤±è´¥";
+		if (info.equals("è¿æ¥æˆåŠŸ")) {
+			print("æœåŠ¡å™¨" + info);
 			this.socketKey = myScoketId;
 			this.status = true;
-			// ³ÌĞòÖ÷Ìå
 			program(status);
 		} else {
-			print("·şÎñÆ÷Á¬½ÓÊ§°Ü£¬ÎŞ·¨½øÈëÏµÍ³£¡");
+			print("è¿æ¥æœåŠ¡å™¨å¤±è´¥ï¼Œæ— æ³•è¿›å…¥ç³»ç»Ÿï¼");
 		}
 	}
 
 	public void program(boolean status) {
-		// ÓÃÓÚ¼ÇÂ¼ÃüÁî
 		String _number;
 		int number;
 		Employee employee = null;
 		Admin admin = null;
-		// ´´½¨Ò»¸öÍ¨ÓÃDao¶ÔÏó,ÓÃÓÚÖ´ĞĞÆÕÍ¨Ô±¹¤Óë¹ÜÀíÔ±µÄÍ¨ÓÃ·½·¨
 		GeneralService generalDao = new GeneralService(netWork);
-		// ´´½¨Ò»¸öUserDao¶ÔÏó,ÓÃÓÚÖ´ĞĞÆÕÍ¨Ô±¹¤µÄ·½·¨
 		UserService userDao = new UserService(netWork, this);
-		// ´´½¨Ò»¸öAdminDao¶ÔÏó,ÓÃÓÚÖ´ĞĞ¹ÜÀíÔ±µÄ·½·¨
 		AdminService adminDao = new AdminService(netWork, this);
 		boolean isRun = false;
 		if (status == true) {
 			isRun = true;
 			while (isRun) {
-				// ÒÔÏÂÊÇ¿ØÖÆÌ¨½»»¥
 				Scanner sc = new Scanner(System.in);
 				String account;
 				String pwd;
-				System.out.println("[»¶Ó­½øÈëYTGÈËÊÂ¿¼ÇÚÏµÍ³]");
+				System.out.println("[æ¬¢è¿ä½¿ç”¨YTGè€ƒå‹¤æ‰“å¡ç³»ç»Ÿ]");
 				System.out.println("---------------------------------------------------- ");
-				print("ÇëÑ¡ÔñÄãµÄÉí·İ½øĞĞµÇÂ¼:1.ÆÕÍ¨Ô±¹¤ 2.¹ÜÀíÔ±(ÊäÈëÊı×Ö½øĞĞÑ¡Ôñ)3.ÍË³ö");
+				print("è¯·é€‰æ‹©æ‚¨çš„èº«ä»½è¿›è¡Œç™»å½•:1.æ™®é€šå‘˜å·¥ 2.ç®¡ç†å‘˜(è¯·è¾“å…¥æ•°å­—è¿›è¡Œé€‰æ‹©)3.é€€å‡º");
 				_number = sc.nextLine();
 				number = Integer.valueOf(_number);
 				if(number==3) {
 					break;
 				}
-				print("ÇëÊäÈëÄãµÄÕËºÅ:");
+				print("è¯·è¾“å…¥æ‚¨çš„è´¦å·:");
 				account = sc.nextLine();
-				print("ÇëÊäÈëÄãµÄÃÜÂë:");
+				print("è¯·è¾“å…¥æ‚¨çš„å¯†ç :");
 				pwd = sc.nextLine();
 
-				// ÆÕÍ¨Ô±¹¤Éí·İµÇÂ¼
 				if (number == 1) {
-					// ÀûÓÃÍ¨ÓÃDaoµÄ·´Éä»úÖÆ·½·¨½øĞĞµÇÂ¼£¬ÈôµÇÂ¼³É¹¦·µ»ØÒ»¸öÔ±¹¤¶ÔÏó
 					employee = (Employee) generalDao.login(Employee.class, account, pwd, 1, socketKey);
 					if (employee != null) {
-						print("µÇÂ¼³É¹¦£¡");
+						print("ç™»å½•æˆåŠŸï¼");
 						boolean isEmpLogin = true;
 						System.out.println("----------------------------------------------------");
 						while (isEmpLogin) {
 							Date date = new Date();
 							SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 							String nowDate = dateFormat.format(date);
-							print("ÏÖÔÚÊÇ" + nowDate);
-							print("Çë½øĞĞ¹¦ÄÜÑ¡Ôñ:");
-							print("1.ÉÏ°à´ò¿¨");
-							print("2.ÏÂ°à´ò¿¨");
-							print("3.²é¿´ÎÒµÄ¿¼ÇÚ¼ÇÂ¼");
-							print("4.ÍË³ö");
+							print("ä»Šå¤©æ˜¯" + nowDate);
+							print("è¯·é€‰æ‹©åŠŸèƒ½é€‰é¡¹:");
+							print("1.ä¸Šç­å¡");
+							print("2.ä¸‹ç­å¡");
+							print("3.æŸ¥çœ‹æˆ‘çš„æ‰“å¡è®°å½•");
+							print("4.é€€å‡º");
 							_number = sc.nextLine();
 							number = Integer.valueOf(_number);
 							switch (number) {
 							case 1:
-								// Ö´ĞĞÔ±¹¤ÉÏ°à´ò¿¨·½·¨
 								userDao.workUp(employee, socketKey);
-								print("ÇëÊäÈëÈÎÒâ¼ü·µ»Ø²Ëµ¥À¸!");
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
 								sc.nextLine();
 								break;
 							case 2:
-								// Ö´ĞĞÔ±¹¤ÏÂ°à´ò¿¨·½·¨
 								userDao.workDown(employee, socketKey);
-								print("ÇëÊäÈëÈÎÒâ¼ü·µ»Ø²Ëµ¥À¸!");
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
 								sc.nextLine();
 								break;
 							case 3:
-								// Ö´ĞĞÔ±¹¤²é¿´×Ô¼ºµÄ¿¼ÇÚĞÅÏ¢°ì·¨
-								print("ÇëÊäÈëÄãÒª²éÑ¯µÄÔÂ·İ(°´ÕÕ¸ñÊ½2019-01)£º");
+								print("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„æœˆä»½(æ—¥æœŸæ ¼å¼2019-01)ï¼š");
 								String selectDate = sc.nextLine();
 								userDao.viewMyInfo(selectDate,employee, socketKey);
-								print("ÇëÊäÈëÈÎÒâ¼ü·µ»Ø²Ëµ¥À¸!");
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
 								sc.nextLine();
 								break;
 							case 4:
-								// Ö´ĞĞÔ±¹¤ÍË³öÏµÍ³·½·¨
-//								userDao.exit();
-//								print("ÇëÊäÈëÈÎÒâ¼ü·µ»Ø²Ëµ¥À¸!");
-//								sc.nextLine();
 								isRun = false;
 								isEmpLogin = false;
 								break;
 							default:
-								print("ÃüÁî·Ç·¨,ÇëÖØĞÂÊäÈë£¡");
+								print("è¾“å…¥éæ³•ï¼Œè¯·é‡æ–°è¾“å…¥ï¼");
 								break;
 							}
 						}
 					} else {
-						print("ÕËºÅ»òÕßÃÜÂë´íÎó,µÇÂ¼Ê§°Ü£¡");
+						print("è´¦å·æˆ–å¯†ç é”™è¯¯ï¼Œç™»å½•å¤±è´¥ï¼");
 					}
-				} else { // ¹ÜÀíÔ±Éí·İµÇÂ¼
+				} else {
 					admin = (Admin) generalDao.login(Admin.class, account, pwd, 2, socketKey);
 					if (admin != null) {
-						print("µÇÂ¼³É¹¦£¡");
+						print("ç™»å½•æˆåŠŸï¼");
 						boolean isAmLogin = true;
 						System.out.println("---------------------------------------");
 						while (isAmLogin) {
 							Date _nowdate = new Date();
 							SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 							String nowDate = dateFormat.format(_nowdate);
-							print("ÏÖÔÚÊÇ" + nowDate);
-							print("Çë½øĞĞ¹¦ÄÜÑ¡Ôñ:");
-							print("1.Ìí¼ÓÔ±¹¤ĞÅÏ¢");
-							print("2.²é¿´ËùÓĞÔ±¹¤¿¼ÇÚÍ³¼Æ");
-							print("3.ÍË³ö");
+							print("ä»Šå¤©æ˜¯" + nowDate);
+							print("è¯·é€‰æ‹©åŠŸèƒ½é€‰é¡¹:");
+							print("1.æ·»åŠ å‘˜å·¥ä¿¡æ¯");
+							print("2.æŸ¥çœ‹æ‰€æœ‰å‘˜å·¥è€ƒå‹¤ç»Ÿè®¡");
+							print("3.ä¿®æ”¹å‘˜å·¥ä¿¡æ¯");
+							print("4.åˆ é™¤å‘˜å·¥ä¿¡æ¯");
+							print("5.æ‰¹é‡å¯¼å…¥å‘˜å·¥");
+							print("6.å¯¼å‡ºè€ƒå‹¤æŠ¥è¡¨");
+							print("7.é€€å‡º");
 							_number = sc.nextLine();
 							number = Integer.valueOf(_number);
 							switch (number) {
 							case 1:
-								print("ÇëÊäÈëÔ±¹¤Ãû:");
+								print("è¯·è¾“å…¥å‘˜å·¥å§“å:");
 								String name = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤±àºÅ:");
+								print("è¯·è¾“å…¥å‘˜å·¥ç¼–å·:");
 								String employeeId = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤µÇÂ¼ÕËºÅ:");
+								print("è¯·è¾“å…¥å‘˜å·¥ç™»å½•è´¦å·:");
 								String employeeAccount = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤µÇÂ¼ÃÜÂë:");
+								print("è¯·è¾“å…¥å‘˜å·¥ç™»å½•å¯†ç :");
 								String employeePwd = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤¹¤×÷Ö°Î»:");
+								print("è¯·è¾“å…¥å‘˜å·¥å½“å‰èŒä½:");
 								String position = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤Ğ½×Ê:");
+								print("è¯·è¾“å…¥å‘˜å·¥è–ªèµ„:");
 								String salary = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤ÈëÖ°Ê±¼ä[°´ÕÕ2019-01-01ÕâÖÖ¸ñÊ½]:");
+								print("è¯·è¾“å…¥å‘˜å·¥å…¥èŒæ—¶é—´[æ ¼å¼2019-01-01]:");
 								String workDate = sc.nextLine();
-								print("ÇëÊäÈëÔ±¹¤Éí·İ[ÆÕÍ¨Ô±¹¤\\¹ÜÀíÔ±]:");
+								print("è¯·è¾“å…¥å‘˜å·¥èº«ä»½[æ™®é€šå‘˜å·¥\\ç®¡ç†å‘˜]:");
 								String capacity = sc.nextLine();
 
-								// ´´½¨Ò»¸öĞÂÔ±¹¤
 								Employee newEmployee = new Employee(employeeId, name, employeeAccount, employeePwd,
 										salary, workDate, capacity, position);
-								// µ÷ÓÃÌí¼ÓÔ±¹¤·½·¨
 								adminDao.addEmployee(newEmployee, socketKey);
 								break;
 							case 2:
-								print("ÇëÊäÈë²éÑ¯Ô±¹¤ĞÕÃû:");
+								print("è¯·è¾“å…¥æŸ¥è¯¢å‘˜å·¥å§“å:");
 								String e_name = sc.nextLine();
-								print("ÇëÊäÈë²éÑ¯ÔÂ·İ(°´ÕÕ2019-01¸ñÊ½):");
+								print("è¯·è¾“å…¥æŸ¥è¯¢æœˆä»½(æ ¼å¼2019-01):");
 								String month = sc.nextLine();
-								// µ÷ÓÃ²é¿´È«²¿Ô±¹¤¿¼ÇÚÍ³¼Æ·½·¨
 								adminDao.viewAllInfo(e_name,month,socketKey);
 								break;
 							case 3:
-								// µ÷ÓÃÍË³ö·½·¨------>´Ë´¦¿ÉĞ´ÎªÍ¨ÓÃDao
+								print("è¯·è¾“å…¥è¦ä¿®æ”¹çš„å‘˜å·¥ç¼–å·:");
+								String updateId = sc.nextLine();
+								print("è¯·è¾“å…¥æ–°çš„å‘˜å·¥å§“å(ç›´æ¥å›è½¦ä¿æŒä¸å˜):");
+								String newName = sc.nextLine();
+								print("è¯·è¾“å…¥æ–°çš„ç™»å½•è´¦å·(ç›´æ¥å›è½¦ä¿æŒä¸å˜):");
+								String newAccount = sc.nextLine();
+								print("è¯·è¾“å…¥æ–°çš„ç™»å½•å¯†ç (ç›´æ¥å›è½¦ä¿æŒä¸å˜):");
+								String newPwd = sc.nextLine();
+								print("è¯·è¾“å…¥æ–°çš„èŒä½(ç›´æ¥å›è½¦ä¿æŒä¸å˜):");
+								String newPosition = sc.nextLine();
+								print("è¯·è¾“å…¥æ–°çš„è–ªèµ„(ç›´æ¥å›è½¦ä¿æŒä¸å˜):");
+								String newSalary = sc.nextLine();
+								print("è¯·è¾“å…¥æ–°çš„èº«ä»½[æ™®é€šå‘˜å·¥\\ç®¡ç†å‘˜](ç›´æ¥å›è½¦ä¿æŒä¸å˜):");
+								String newCapacity = sc.nextLine();
+								
+								Employee updateEmployee = new Employee(updateId, newName, newAccount, newPwd,
+										newSalary, null, newCapacity, newPosition);
+								adminDao.updateEmployee(updateEmployee, socketKey);
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
+								sc.nextLine();
+								break;
+							case 4:
+								print("è¯·è¾“å…¥è¦åˆ é™¤çš„å‘˜å·¥ç¼–å·:");
+								String deleteId = sc.nextLine();
+								adminDao.deleteEmployee(deleteId, socketKey);
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
+								sc.nextLine();
+								break;
+							case 5:
+								print("è¯·è¾“å…¥æ‰¹é‡å¯¼å…¥çš„å‘˜å·¥ä¿¡æ¯(æ ¼å¼ï¼šå‘˜å·¥ç¼–å·,å§“å,è´¦å·,å¯†ç ,è–ªèµ„,å…¥èŒæ—¶é—´,èº«ä»½,èŒä½;æ¯è¡Œä¸€ä¸ªå‘˜å·¥ï¼Œç”¨åˆ†å·åˆ†éš”):");
+								String employeesInfo = sc.nextLine();
+								adminDao.batchImportEmployees(employeesInfo, socketKey);
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
+								sc.nextLine();
+								break;
+							case 6:
+								print("è¯·è¾“å…¥è¦å¯¼å‡ºçš„å‘˜å·¥å§“å(ç›´æ¥å›è½¦å¯¼å‡ºæ‰€æœ‰):");
+								String exportName = sc.nextLine();
+								print("è¯·è¾“å…¥è¦å¯¼å‡ºçš„æœˆä»½(æ ¼å¼2019-01):");
+								String exportMonth = sc.nextLine();
+								adminDao.exportAttendanceReport(exportName, exportMonth, socketKey);
+								print("è¯·æŒ‰å›è½¦é”®è¿”å›ä¸»èœå•ï¼");
+								sc.nextLine();
+								break;
+							case 7:
 								isRun = false;
 								isAmLogin = false;
 								break;
 							default:
-								System.out.println("ÃüÁî·Ç·¨,ÇëÖØĞÂÊäÈë£¡");
+								System.out.println("è¾“å…¥éæ³•ï¼Œè¯·é‡æ–°è¾“å…¥ï¼");
 								break;
 							}
 						}
 					} else {
-						print("ÕËºÅ»òÕßÃÜÂë´íÎó,µÇÂ¼Ê§°Ü£¡");
+						print("è´¦å·æˆ–å¯†ç é”™è¯¯ï¼Œç™»å½•å¤±è´¥ï¼");
 					}
 				}
 			}
 		}
 	}
 
-	// ´ò¿ª³É¹¦µÄÏûÏ¢µ÷ÓÃ
 	@Override
 	public void workUpSuccess(boolean ret, String info) {
 		if (ret == true) {
@@ -234,18 +244,17 @@ public class ClientMain extends Base {
 		}
 	}
 
-	// ´ò¿¨Ê§°ÜµÄÏûÏ¢µ÷ÓÃ
 	@Override
 	public void workUpOnFailed(String str) {
-		if (str.equals("ĞİÏ¢ÈÕ")) {
-			print("½ñÌìÊÇ" + str);
-		} else if (str.contains("ÒÑ¾­´ò¹ı¿¨")) {
+		if (str.equals("ä¼‘æ¯æ—¥")) {
+			print("ä»Šå¤©æ˜¯" + str);
+		} else if (str.contains("å·²ç»æ‰“è¿‡å¡")) {
 			print(str);
-		} else if (str.equals("¹ıÔç")) {
-			print("´ò¿¨Ê±¼ä" + str + ",ÇëÔÚÆßµãÖ®ºó´ò¿¨!");
-		} else if (str.equals("´ò¿¨Ê§°Ü")) {
-			print("³öÏÖ´íÎó," + str);
-		} else if (str.contains("ÏÂ°à´ò¿¨")) {
+		} else if (str.equals("è¿Ÿåˆ°")) {
+			print("æ‰“å¡çŠ¶æ€ï¼š" + str + ",è¯·ä¸‹æ¬¡æ—©ç‚¹åˆ°ï¼");
+		} else if (str.equals("æ‰“å¡å¤±è´¥")) {
+			print("æ“ä½œæ‰§è¡Œé”™è¯¯ï¼Œ" + str);
+		} else if (str.contains("ä¸‹ç­å¡")) {
 			print(str);
 		}
 	}
@@ -269,6 +278,36 @@ public class ClientMain extends Base {
 
 	@Override
 	public void addEmployeeFalied(String str) {
+		print(str);
+	}
+
+	@Override
+	public void updateEmployeeSuccess(String str) {
+		print(str);
+	}
+
+	@Override
+	public void updateEmployeeFailed(String str) {
+		print(str);
+	}
+
+	@Override
+	public void deleteEmployeeSuccess(String str) {
+		print(str);
+	}
+
+	@Override
+	public void deleteEmployeeFailed(String str) {
+		print(str);
+	}
+
+	@Override
+	public void batchImportResult(String str) {
+		print(str);
+	}
+
+	@Override
+	public void exportReportResult(String str) {
 		print(str);
 	}
 
