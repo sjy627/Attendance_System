@@ -56,4 +56,52 @@ public class Base implements MsgCallBack {
 
 	}
 
+	@Override
+	public void deleteEmployeeSuccess(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void deleteEmployeeFailed(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void updateEmployeeSuccess(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void updateEmployeeFailed(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void batchImportSuccess(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void batchImportFailed(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void exportReportSuccess(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void exportReportFailed(String str) {
+		// TODO Auto-generated method stub
+
+	}
+
 }

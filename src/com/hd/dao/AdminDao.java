@@ -15,43 +15,43 @@ import java.util.regex.Pattern;
 import com.hd.database.JdbcUtils;
 
 public class AdminDao {
-	// ¿Í»§¶ËÖ´ÐÐÌí¼ÓÔ±¹¤
+	// ï¿½Í»ï¿½ï¿½ï¿½Ö´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½
 		public void addEmployee(OutputStream os, String e_info) {
 			Runnable task = new Runnable() {
 				@Override
 				public void run() {
-					// ÓëÊý¾Ý¿â½¨Á¢Á¬½Ó
+					// ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿â½¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					Connection conn = JdbcUtils.getConnection();
-					// ´´½¨Ô¤±àÒëÖ´ÐÐÆ÷
+					// ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ï¿½ï¿½ï¿½
 					PreparedStatement pstmt = null;
-					// ´´½¨½á¹û¼¯
+					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					ResultSet rs = null;
-					// ½«¸÷×Ö¶ÎÖµ´æÈëMap¼¯ºÏÖÐ
+					// ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶ï¿½Öµï¿½ï¿½ï¿½ï¿½Mapï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					HashMap<String, String> map = spiltEmplyeeInfo(e_info);
 					System.out.println(map.get(" employeeAccount"));
 
-					// Ê×ÏÈ²éÑ¯idÊÇ²»ÖØ¸´£¬µÇÂ¼ÕËºÅÊÇ·ñÖØ¸´
+					// ï¿½ï¿½ï¿½È²ï¿½Ñ¯idï¿½Ç²ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½Â¼ï¿½Ëºï¿½ï¿½Ç·ï¿½ï¿½Ø¸ï¿½
 					String idSelectSql = "select * from employee where employeeId=?";
 					try {
 						pstmt = conn.prepareStatement(idSelectSql);
 						pstmt.setString(1, map.get("employeeId"));
 						rs = pstmt.executeQuery();
-						// ÓÐ²éÑ¯½á¹û
+						// ï¿½Ð²ï¿½Ñ¯ï¿½ï¿½ï¿½
 						if (rs.next()) {
-							String info = "¸ÃÔ±¹¤idÒÑ¾­±»Ê¹ÓÃ£¬Çë¸ü»»Ô±¹¤id!";
+							String info = "ï¿½ï¿½Ô±ï¿½ï¿½idï¿½Ñ¾ï¿½ï¿½ï¿½Ê¹ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½id!";
 							os.write(info.getBytes());
-						} else { // Ã»ÓÐ²éÑ¯½á¹û£¬´ú±í¸ÃidÃ»±»Ê¹ÓÃ
-							// ½Ó×ÅÅÐ¶ÏÔ±¹¤ÕËºÅÊÇ·ñ±»Ê¹ÓÃ
+						} else { // Ã»ï¿½Ð²ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½idÃ»ï¿½ï¿½Ê¹ï¿½ï¿½
+							// ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½Ô±ï¿½ï¿½ï¿½Ëºï¿½ï¿½Ç·ï¿½Ê¹ï¿½ï¿½
 							String accounSelecttSql = "select * from employee where employeeAccount=?";
 							pstmt = conn.prepareStatement(accounSelecttSql);
 							pstmt.setString(1, map.get(" employeeAccount"));
 							rs = pstmt.executeQuery();
 							if (rs.next()) {
-								String info = "¸ÃÔ±¹¤ÕËºÅÒÑ¾­±»Ê¹ÓÃ£¬Çë¸ü¸ÄÔ±¹¤ÕËºÅ!";
+								String info = "ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ëºï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½Ê¹ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ëºï¿½!";
 								os.write(info.getBytes());
 							} else {
-								// Ìí¼ÓÆÕÍ¨Ô±¹¤
-								if (map.get(" capacity").equals("ÆÕÍ¨Ô±¹¤")) {
+								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¨Ô±ï¿½ï¿½
+								if (map.get(" capacity").equals("ï¿½ï¿½Í¨Ô±ï¿½ï¿½")) {
 									String insertSql = "insert into employee values(?,?,?,?,?,?,?,?)";
 									pstmt = conn.prepareStatement(insertSql);
 									pstmt.setString(1, map.get("employeeId"));
@@ -64,12 +64,12 @@ public class AdminDao {
 									pstmt.setString(8, map.get(" capacity"));
 									int ret = pstmt.executeUpdate();
 									if (ret > 0) {
-										String addInfo = "Ìí¼ÓÔ±¹¤³É¹¦£¡";
+										String addInfo = "ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½";
 										os.write(addInfo.getBytes());
 									} else {
-										os.write("Ìí¼ÓÊ§°Ü".getBytes());
+										os.write("ï¿½ï¿½ï¿½ï¿½Ê§ï¿½ï¿½".getBytes());
 									}
-								} else {// Ìí¼Ó¹ÜÀíÔ±£¬ÔòÐèÒªÏòÔ±¹¤±íºÍ¹ÜÀíÔ±±íÖÐ¶¼Ìí¼ÓÐÅÏ¢
+								} else {// ï¿½ï¿½ï¿½Ó¹ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½Í¹ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
 									String employeeSql = "insert into employee values(?,?,?,?,?,?,?,?)";
 									pstmt = conn.prepareStatement(employeeSql);
 									pstmt.setString(1, map.get("employeeId"));
@@ -82,7 +82,7 @@ public class AdminDao {
 									pstmt.setString(8, map.get(" capacity"));
 									int ret1 = pstmt.executeUpdate();
 									if (ret1 > 0) {
-										System.out.println("Ìí¼ÓÔ±¹¤±í³É¹¦");
+										System.out.println("ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½É¹ï¿½");
 										String adminSql = "insert into admin values(?,?,?)";
 										pstmt = conn.prepareStatement(adminSql);
 										pstmt.setString(1, map.get("employeeId"));
@@ -90,13 +90,13 @@ public class AdminDao {
 										pstmt.setString(3, map.get(" employeePwd"));
 										int ret2 = pstmt.executeUpdate();
 										if (ret2 > 0) {
-											String addInfo = "Ìí¼Ó¹ÜÀíÔ±³É¹¦£¡";
+											String addInfo = "ï¿½ï¿½ï¿½Ó¹ï¿½ï¿½ï¿½Ô±ï¿½É¹ï¿½ï¿½ï¿½";
 											os.write(addInfo.getBytes());
 										} else {
-											os.write("Ìí¼Ó¹ÜÀíÔ±Ê§°Ü£¡".getBytes());
+											os.write("ï¿½ï¿½ï¿½Ó¹ï¿½ï¿½ï¿½Ô±Ê§ï¿½Ü£ï¿½".getBytes());
 										}
 									} else {
-										os.write("Ìí¼ÓÔ±¹¤Ê§°Ü".getBytes());
+										os.write("ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½Ê§ï¿½ï¿½".getBytes());
 									}
 								}
 
@@ -104,7 +104,7 @@ public class AdminDao {
 						}
 
 					} catch (SQLException e) {
-						String errorInfo = "Êý¾Ý¸ñÊ½ÓÐ´íÎó£¬´íÎóÐÅÏ¢£º" + e.getMessage();
+						String errorInfo = "ï¿½ï¿½ï¿½Ý¸ï¿½Ê½ï¿½Ð´ï¿½ï¿½ó£¬´ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½" + e.getMessage();
 						try {
 							os.write(errorInfo.getBytes());
 						} catch (IOException e1) {
@@ -123,45 +123,45 @@ public class AdminDao {
 
 		}
 		
-		// ¿Í»§¶ËÖ´ÐÐ²é¿´ËùÓÐÔ±¹¤¿¼ÇÚÍ³¼Æ
+		// ï¿½Í»ï¿½ï¿½ï¿½Ö´ï¿½Ð²é¿´ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í³ï¿½ï¿½
 		public void viewAllInfo(OutputStream os,String acceptInfo) {
 			Runnable task = new  Runnable() {
 				public void run() {
-					//ÓëÊý¾Ý¿â½¨Á¢Á¬½Ó
+					//ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿â½¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					Connection conn = JdbcUtils.getConnection();
-					//´´½¨Ô¤±àÒëÖ´ÐÐÆ÷
+					//ï¿½ï¿½ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ï¿½ï¿½ï¿½
 					PreparedStatement pstmt = null;
-					//´´½¨½á¹û¼¯
+					//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					ResultSet rs = null;
-					//ÏÈ½«ÄÃµ½µÄÐÅÏ¢½øÐÐ´¦Àí£¨Æä¸ñÊ½ÎªÕËºÅ,²éÑ¯ÔÂ·Ý£©
+					//ï¿½È½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½Ð´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½Îªï¿½Ëºï¿½,ï¿½ï¿½Ñ¯ï¿½Â·Ý£ï¿½
 					String e_id = null;
-					//³öÇÚÌìÊý
+					//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					String clockDay = null;
-					//³Ùµ½´ÎÊý
+					//ï¿½Ùµï¿½ï¿½ï¿½ï¿½ï¿½
 					String lateCount = null;
-					//ÔçÍË´ÎÊý
+					//ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 					String earlyOutCount = null;
-					//¿õ¹¤´ÎÊý
+					//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 					String notWorkCount = null;
 					String[] arr = acceptInfo.split(",");
 					String e_name = arr[0];
 					String selecCond = arr[1];
 					Date date = new Date();
-					// ÈÕÆÚ¸ñÊ½
+					// ï¿½ï¿½ï¿½Ú¸ï¿½Ê½
 					SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
-					//»ñÈ¡µ±Ç°ÈÕÆÚ
+					//ï¿½ï¿½È¡ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½
 					String dateNow = dateFormat.format(date);
 					String _dateNow = dateNow.substring(0, 7);
-					//Ê×ÏÈÅÐ¶Ï²éÑ¯µÄÔÂ·ÝÊÇ·ñÎªµ±Ç°ÔÂ·Ý£¬ÊÇÔò²éÑ¯µ½½ñÌìµÄ¼ÇÂ¼£¬²»ÊÇÔò²éÒ»Õû¸öÔÂµÄ
+					//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶Ï²ï¿½Ñ¯ï¿½ï¿½ï¿½Â·ï¿½ï¿½Ç·ï¿½Îªï¿½ï¿½Ç°ï¿½Â·Ý£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Âµï¿½
 					/*
-					 * ÈýÖÖÇé¿ö£¬¡¾1¡¿²éÑ¯ÔÂ·ÝÎªµ±Ç°ÔÂ £º²éµ±Ç°ÔÂ¿ªÊ¼ÖÁ½ñÌìÎªÖ¹
-					 * 		     ¡¾2¡¿²éÑ¯ÔÂ·Ý´óÓÚµ±Ç°ÔÂ£º·µ»Ø´íÎóÐÅÏ¢
-					 * 		     ¡¾3¡¿²éÑ¯ÔÂ·ÝÐ¡ÓÚµ±Ç°ÔÂ£º²éÑ¯ÕûÔÂÐÅÏ¢
+					 * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½Â·ï¿½Îªï¿½ï¿½Ç°ï¿½ï¿½ ï¿½ï¿½ï¿½éµ±Ç°ï¿½Â¿ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªÖ¹
+					 * 		     ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½Â·Ý´ï¿½ï¿½Úµï¿½Ç°ï¿½Â£ï¿½ï¿½ï¿½ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
+					 * 		     ï¿½ï¿½3ï¿½ï¿½ï¿½ï¿½Ñ¯ï¿½Â·ï¿½Ð¡ï¿½Úµï¿½Ç°ï¿½Â£ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
 					 */
 					
-					//Îªµ±Ç°ÔÂ
+					//Îªï¿½ï¿½Ç°ï¿½ï¿½
 					if(selecCond.equals(_dateNow)) {
-						//Ê×ÏÈ²éÒ»ÏÂÔ±¹¤µÄID
+						//ï¿½ï¿½ï¿½È²ï¿½Ò»ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ID
 						String idSql = "select employeeId from employee where employeeName=?";
 						try {
 							pstmt = conn.prepareStatement(idSql);
@@ -169,54 +169,54 @@ public class AdminDao {
 							rs = pstmt.executeQuery();
 							if(rs.next()) {
 								e_id = rs.getString("employeeId");
-								//»ñµÃidºó¿ªÊ¼½øÐÐ²éÑ¯
-								//{1}Ê×ÏÈ²éÑ¯³Ùµ½ÈËÊý
+								//ï¿½ï¿½ï¿½idï¿½ï¿½Ê¼ï¿½ï¿½ï¿½Ð²ï¿½Ñ¯
+								//{1}ï¿½ï¿½ï¿½È²ï¿½Ñ¯ï¿½Ùµï¿½ï¿½ï¿½ï¿½ï¿½
 								String lateSql = "select count(workUpStatus) late "
 										+ "from (select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus "
 										+ "from (select  * from worksheet   where dayDate like ? and  "
 										+ "dayDate between '' and ?) wk  "
 										+ "left join (select * from clock where employeeId=?) ck  on wk.dayDate = ck.dayDate) dk  "
-										+ "where workUpStatus in ('³Ùµ½') and workDownStatus in('Õý³£','ÔçÍË')";
+										+ "where workUpStatus in ('ï¿½Ùµï¿½') and workDownStatus in('ï¿½ï¿½ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½')";
 								pstmt = conn.prepareStatement(lateSql);
 								pstmt.setString(1, _dateNow+"%");
 								pstmt.setString(2, dateNow);
 								pstmt.setString(3, e_id);
 								rs = pstmt.executeQuery();
 								if(rs.next()) {
-									//»ñµÃ³Ùµ½´ÎÊý
+									//ï¿½ï¿½Ã³Ùµï¿½ï¿½ï¿½ï¿½ï¿½
 									lateCount = rs.getString("late");
 								}else {
-									os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+									os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 								}
-								//{2}²éÑ¯ÔçÍË´ÎÊý
+								//{2}ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 								String earlySql = "select count(workDownStatus) early from "
 										+ "(select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus from "
 										+ "(select  * from worksheet   where dayDate like ? and dayDate "
 										+ "between '' and ?) wk  "
 										+ "left join (select * from clock where employeeId=?) ck  on wk.dayDate = ck.dayDate) dk  "
-										+ "where workDownStatus in ('ÔçÍË') and workUpStatus in('Õý³£','³Ùµ½')";
+										+ "where workDownStatus in ('ï¿½ï¿½ï¿½ï¿½') and workUpStatus in('ï¿½ï¿½ï¿½ï¿½','ï¿½Ùµï¿½')";
 								pstmt = conn.prepareStatement(earlySql);
 								pstmt.setString(1, _dateNow+"%");
 								pstmt.setString(2, dateNow);
 								pstmt.setString(3, e_id);
 								rs = pstmt.executeQuery();
 								if(rs.next()) {
-									//»ñµÃÔçÍË´ÎÊý
+									//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 									earlyOutCount = rs.getString("early");
 								}else {
-									os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+									os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 								}
-								//{3}²éÑ¯¿õ¹¤´ÎÊý
+								//{3}ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 								String notWorlSql = "select count(ek.dayDate) ow "
 										+ "from (select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus "
 										+ "from (select  * from worksheet   where dayDate like ? "
 										+ "and dayDate between '' and ?) wk  "
 										+ "left join (select * from clock where employeeId=?) ck  "
 										+ "on wk.dayDate = ck.dayDate order by wk.dayDate) ek where ek.employeeId is null "
-										+ "or (ek.workUpStatus is null or ek.workUpStatus='¿õ¹¤') "
-										+ "or (ek.workDownStatus is null or ek.workDownStatus='¿õ¹¤') "
-										+ "or (ek.workUpStatus is null and ek.workDownStatus='¿õ¹¤') "
-										+ "or (ek.workUpStatus ='¿õ¹¤' and ek.workDownStatus is null)";
+										+ "or (ek.workUpStatus is null or ek.workUpStatus='ï¿½ï¿½ï¿½ï¿½') "
+										+ "or (ek.workDownStatus is null or ek.workDownStatus='ï¿½ï¿½ï¿½ï¿½') "
+										+ "or (ek.workUpStatus is null and ek.workDownStatus='ï¿½ï¿½ï¿½ï¿½') "
+										+ "or (ek.workUpStatus ='ï¿½ï¿½ï¿½ï¿½' and ek.workDownStatus is null)";
 														
 								pstmt = conn.prepareStatement(notWorlSql);
 								pstmt.setString(1, _dateNow+"%");
@@ -224,12 +224,12 @@ public class AdminDao {
 								pstmt.setString(3, e_id);
 								rs = pstmt.executeQuery();
 								if(rs.next()) {
-									//»ñµÃ¿õ¹¤´ÎÊý
+									//ï¿½ï¿½Ã¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 									notWorkCount = rs.getString("ow");
 								}else {
-									os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+									os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 								}
-								//{4}²éÑ¯³öÇÚ´ÎÊý
+								//{4}ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ú´ï¿½ï¿½ï¿½
 								String clockDaySql = "select count(ek.dayDate) ow from "
 										+ "(select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus "
 										+ "from (select  * from worksheet   "
@@ -244,16 +244,16 @@ public class AdminDao {
 								pstmt.setString(3, e_id);
 								rs = pstmt.executeQuery();
 								if(rs.next()) {
-									//»ñµÃÔçÍË´ÎÊý
+									//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 									clockDay = rs.getString("ow");
 								}else {
-									os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+									os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 								}
-								String allMyInfo = "²éÑ¯³É¹¦£¡"
-										+ "["+e_name+"]³öÇÚ:"+clockDay+"Ìì {³Ùµ½:"+lateCount+" "
-														+ "ÔçÍË:"+earlyOutCount+" "
-														+ "¿õ¹¤:"+notWorkCount+"}";
-								//²éÑ¯ËùÓÐµÄÐÅÏ¢
+								String allMyInfo = "ï¿½ï¿½Ñ¯ï¿½É¹ï¿½ï¿½ï¿½"
+										+ "["+e_name+"]ï¿½ï¿½ï¿½ï¿½:"+clockDay+"ï¿½ï¿½ {ï¿½Ùµï¿½:"+lateCount+" "
+														+ "ï¿½ï¿½ï¿½ï¿½:"+earlyOutCount+" "
+														+ "ï¿½ï¿½ï¿½ï¿½:"+notWorkCount+"}";
+								//ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½Ï¢
 								String allSql = "select id,wk.dayDate,employeeId,workUp,"
 										+ "workUpStatus,workDown,workDownStatus from (select  * from worksheet   "
 										+ "where dayDate like ? and dayDate between '' and ?) wk  "
@@ -284,7 +284,7 @@ public class AdminDao {
 								os.write(msg.getBytes());
 								
 							}else {
-								os.write("²éÑ¯Ê§°Ü£¬¸ÃÔ±¹¤²»´æÔÚ£¡".getBytes());
+								os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½".getBytes());
 							}
 						} catch (SQLException e) {
 							e.printStackTrace();
@@ -294,88 +294,88 @@ public class AdminDao {
 						
 						
 					}
-					//´óÓÚµ±Ç°ÔÂ
+					//ï¿½ï¿½ï¿½Úµï¿½Ç°ï¿½ï¿½
 					else if((selecCond.compareTo(_dateNow))>0) {
 						try {
-							os.write("²éÑ¯ÔÂ·Ý´óÓÚµ±Ç°ÔÂ£¬²éÑ¯Ê§°Ü£¡".getBytes());
+							os.write("ï¿½ï¿½Ñ¯ï¿½Â·Ý´ï¿½ï¿½Úµï¿½Ç°ï¿½Â£ï¿½ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½".getBytes());
 						} catch (IOException e) {
 							e.printStackTrace();
 						}
 					}
-					//Ð¡ÓÚµ±Ç°ÔÂ
+					//Ð¡ï¿½Úµï¿½Ç°ï¿½ï¿½
 					else {
-						//ÏÈ¿´²éÑ¯µÄÔÂ·ÝÊÇ²»ÊÇ¹¤×÷ÔÂ·Ý£¬ÊÇ²ÅÖ´ÐÐ²éÑ¯£¬²»ÊÇµÄ»°ÔòÌáÊ¾²»ÊÇ
+						//ï¿½È¿ï¿½ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Â·ï¿½ï¿½Ç²ï¿½ï¿½Ç¹ï¿½ï¿½ï¿½ï¿½Â·Ý£ï¿½ï¿½Ç²ï¿½Ö´ï¿½Ð²ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ÇµÄ»ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
 						String isWorkMonth = "select * from worksheet where dayDate like ?";
 						try {
 							pstmt = conn.prepareStatement(isWorkMonth);
 							pstmt.setString(1, selecCond+"%");
 							rs = pstmt.executeQuery();
 							if(rs.next()) {
-								//Ê×ÏÈ²éÒ»ÏÂÔ±¹¤µÄID
+								//ï¿½ï¿½ï¿½È²ï¿½Ò»ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ID
 								String idSql = "select employeeId from employee where employeeName=?";
 									pstmt = conn.prepareStatement(idSql);
 									pstmt.setString(1, e_name);
 									rs = pstmt.executeQuery();
 									if(rs.next()) {
 										e_id = rs.getString("employeeId");
-										//»ñµÃidºó¿ªÊ¼½øÐÐ²éÑ¯
-										//{1}Ê×ÏÈ²éÑ¯³Ùµ½ÈËÊý
+										//ï¿½ï¿½ï¿½idï¿½ï¿½Ê¼ï¿½ï¿½ï¿½Ð²ï¿½Ñ¯
+										//{1}ï¿½ï¿½ï¿½È²ï¿½Ñ¯ï¿½Ùµï¿½ï¿½ï¿½ï¿½ï¿½
 										String lateSql = "select count(workUpStatus) late "
 												+ "from (select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus "
 												+ "from (select  * from worksheet   where dayDate like ?"
 												+ ") wk  "
 												+ "left join (select * from clock where employeeId=?) ck  on wk.dayDate = ck.dayDate) dk  "
-												+ "where workUpStatus in ('³Ùµ½') and workDownStatus in('Õý³£','ÔçÍË')";
+												+ "where workUpStatus in ('ï¿½Ùµï¿½') and workDownStatus in('ï¿½ï¿½ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½')";
 										pstmt = conn.prepareStatement(lateSql);
 										pstmt.setString(1, selecCond+"%");
 										pstmt.setString(2, e_id);
 										rs = pstmt.executeQuery();
 										if(rs.next()) {
-											//»ñµÃ³Ùµ½´ÎÊý
+											//ï¿½ï¿½Ã³Ùµï¿½ï¿½ï¿½ï¿½ï¿½
 											lateCount = rs.getString("late");
 										}else {
-											os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+											os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 										}
-										//{2}²éÑ¯ÔçÍË´ÎÊý
+										//{2}ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 										String earlySql = "select count(workDownStatus) early from "
 												+ "(select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus from "
 												+ "(select  * from worksheet   where dayDate like ?"
 												+ ") wk  "
 												+ "left join (select * from clock where employeeId=?) ck  on wk.dayDate = ck.dayDate) dk  "
-												+ "where workDownStatus in ('ÔçÍË') and workUpStatus in('Õý³£','³Ùµ½')";
+												+ "where workDownStatus in ('ï¿½ï¿½ï¿½ï¿½') and workUpStatus in('ï¿½ï¿½ï¿½ï¿½','ï¿½Ùµï¿½')";
 										pstmt = conn.prepareStatement(earlySql);
 										pstmt.setString(1, selecCond+"%");
 										pstmt.setString(2, e_id);
 										rs = pstmt.executeQuery();
 										if(rs.next()) {
-											//»ñµÃÔçÍË´ÎÊý
+											//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 											earlyOutCount = rs.getString("early");
 										}else {
-											os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+											os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 										}
-										//{3}²éÑ¯¿õ¹¤´ÎÊý
+										//{3}ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 										String notWorlSql = "select count(ek.dayDate) ow "
 												+ "from (select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus "
 												+ "from (select  * from worksheet   where dayDate like ? "
 												+ ") wk  "
 												+ "left join (select * from clock where employeeId=?) ck  "
 												+ "on wk.dayDate = ck.dayDate order by wk.dayDate) ek where ek.employeeId is null "
-												+ "or (ek.workUpStatus is null or ek.workUpStatus='¿õ¹¤') "
-												+ "or (ek.workDownStatus is null or ek.workDownStatus='¿õ¹¤') "
-												+ "or (ek.workUpStatus is null and ek.workDownStatus='¿õ¹¤') "
-												+ "or (ek.workUpStatus ='¿õ¹¤' and ek.workDownStatus is null)";
+												+ "or (ek.workUpStatus is null or ek.workUpStatus='ï¿½ï¿½ï¿½ï¿½') "
+												+ "or (ek.workDownStatus is null or ek.workDownStatus='ï¿½ï¿½ï¿½ï¿½') "
+												+ "or (ek.workUpStatus is null and ek.workDownStatus='ï¿½ï¿½ï¿½ï¿½') "
+												+ "or (ek.workUpStatus ='ï¿½ï¿½ï¿½ï¿½' and ek.workDownStatus is null)";
 																
 										pstmt = conn.prepareStatement(notWorlSql);
 										pstmt.setString(1, selecCond+"%");
 										pstmt.setString(2, e_id);
 										rs = pstmt.executeQuery();
 										if(rs.next()) {
-											//»ñµÃ¿õ¹¤´ÎÊý
+											//ï¿½ï¿½Ã¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 											notWorkCount = rs.getString("ow");
 										}else {
-											os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+											os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 										}
-										//{4}²éÑ¯³öÇÚ´ÎÊý
+										//{4}ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ú´ï¿½ï¿½ï¿½
 										String clockDaySql = "select count(ek.dayDate) ow from "
 												+ "(select id,wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus "
 												+ "from (select  * from worksheet   "
@@ -389,15 +389,15 @@ public class AdminDao {
 										pstmt.setString(2, e_id);
 										rs = pstmt.executeQuery();
 										if(rs.next()) {
-											//»ñµÃÔçÍË´ÎÊý
+											//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë´ï¿½ï¿½ï¿½
 											clockDay = rs.getString("ow");
 										}else {
-											os.write("²éÑ¯Ê§°Ü£¬»ñÈ¡ÓÃ»§ÐÅÏ¢Ê±³ö´í".getBytes());
+											os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½ï¿½Ï¢Ê±ï¿½ï¿½ï¿½ï¿½".getBytes());
 										}
-										String allMyInfo = "²éÑ¯³É¹¦£¡³öÇÚ:"+clockDay+"Ìì {³Ùµ½:"+lateCount+" "
-																+ "ÔçÍË:"+earlyOutCount+" "
-																+ "¿õ¹¤:"+notWorkCount+"}";
-										//²éÑ¯ËùÓÐµÄÐÅÏ¢
+										String allMyInfo = "ï¿½ï¿½Ñ¯ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:"+clockDay+"ï¿½ï¿½ {ï¿½Ùµï¿½:"+lateCount+" "
+																+ "ï¿½ï¿½ï¿½ï¿½:"+earlyOutCount+" "
+																+ "ï¿½ï¿½ï¿½ï¿½:"+notWorkCount+"}";
+										//ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½Ï¢
 										String allSql = "select id,wk.dayDate,employeeId,workUp,"
 												+ "workUpStatus,workDown,workDownStatus from (select  * from worksheet   "
 												+ "where dayDate like ? and dayDate) wk  "
@@ -427,10 +427,10 @@ public class AdminDao {
 										os.write(msg.getBytes());
 										
 									}else {
-										os.write("²éÑ¯Ê§°Ü£¬¸ÃÔ±¹¤²»´æÔÚ£¡".getBytes());
+										os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½".getBytes());
 									}
 							}else {
-								os.write("²éÑ¯ÔÂ·Ý²»ÊÇ¹¤×÷ÔÂ£¬²éÑ¯Ê§°Ü£¡".getBytes());
+								os.write("ï¿½ï¿½Ñ¯ï¿½Â·Ý²ï¿½ï¿½Ç¹ï¿½ï¿½ï¿½ï¿½Â£ï¿½ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½".getBytes());
 							}
 						} catch (SQLException e) {
 							e.printStackTrace();
@@ -444,26 +444,386 @@ public class AdminDao {
 			new Thread(task).start();
 		}
 		
-		public HashMap<String, String> spiltEmplyeeInfo(String e_info) {
-			HashMap<String, String> map = new HashMap<String, String>();
-			String str = null;
-			// System.out.println(e_info);
-			// ¡¾1¡¿ÏÈÈ¡³öÖÐÀ¨ºÅÄÚµÄÄÚÈÝ
-			Pattern pattern = Pattern.compile("(\\[[^\\]]*\\])");
-			Matcher matcher = pattern.matcher(e_info);
-			while (matcher.find()) {
-				str = matcher.group().substring(1, matcher.group().length() - 1);
+		// ï¿½Þ¸ï¿½Ô±ï¿½ï¿½ï¿½ï¿½Ï¢
+	public void updateEmployee(OutputStream os, String e_info) {
+		Runnable task = new Runnable() {
+			@Override
+			public void run() {
+				Connection conn = JdbcUtils.getConnection();
+				PreparedStatement pstmt = null;
+				ResultSet rs = null;
+				HashMap<String, String> map = spiltEmplyeeInfo(e_info);
+
+				try {
+					// ï¿½ï¿½ï¿½È¼ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½
+					String checkSql = "select * from employee where employeeId=?";
+					pstmt = conn.prepareStatement(checkSql);
+					pstmt.setString(1, map.get("employeeId"));
+					rs = pstmt.executeQuery();
+					
+					if (!rs.next()) {
+						os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½".getBytes());
+						return;
+					}
+					
+					// ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ëºï¿½ï¿½Ç·ñ±»±ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ã£ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½
+					String checkAccountSql = "select * from employee where employeeAccount=? and employeeId<>?";
+					pstmt = conn.prepareStatement(checkAccountSql);
+					pstmt.setString(1, map.get(" employeeAccount"));
+					pstmt.setString(2, map.get("employeeId"));
+					rs = pstmt.executeQuery();
+					
+					if (rs.next()) {
+						os.write("ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ëºï¿½ï¿½Ñ±ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ËºÅ£ï¿½".getBytes());
+						return;
+					}
+					
+					// Ö´ï¿½ï¿½ï¿½ï¿½ï¿½Â²ï¿½ï¿½ï¿½
+					String updateSql = "update employee set employeeName=?, employeeAccount=?, employeePwd=?, " +
+							"position=?, salary=?, workDate=?, capacity=? where employeeId=?";
+					pstmt = conn.prepareStatement(updateSql);
+					pstmt.setString(1, map.get(" employeeName"));
+					pstmt.setString(2, map.get(" employeeAccount"));
+					pstmt.setString(3, map.get(" employeePwd"));
+					pstmt.setString(4, map.get(" position"));
+					pstmt.setString(5, map.get(" salary"));
+					pstmt.setString(6, map.get(" workDate"));
+					pstmt.setString(7, map.get(" capacity"));
+					pstmt.setString(8, map.get("employeeId"));
+					
+					int ret = pstmt.executeUpdate();
+					if (ret > 0) {
+						// ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç¹ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½Í¬Ê±ï¿½ï¿½ï¿½ï¿½adminï¿½ï¿½
+						if (map.get(" capacity").equals("ï¿½ï¿½ï¿½ï¿½Ô±")) {
+							String checkAdminSql = "select * from admin where adminId=?";
+							pstmt = conn.prepareStatement(checkAdminSql);
+							pstmt.setString(1, map.get("employeeId"));
+							rs = pstmt.executeQuery();
+							if (rs.next()) {
+								// ï¿½ï¿½ï¿½ï¿½adminï¿½ï¿½
+								String updateAdminSql = "update admin set adminName=?, adminPwd=? where adminId=?";
+								pstmt = conn.prepareStatement(updateAdminSql);
+								pstmt.setString(1, map.get(" employeeName"));
+								pstmt.setString(2, map.get(" employeePwd"));
+								pstmt.setString(3, map.get("employeeId"));
+								pstmt.executeUpdate();
+							}
+						}
+						os.write("ï¿½Þ¸ï¿½Ô±ï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½".getBytes());
+					} else {
+						os.write("ï¿½Þ¸ï¿½Ê§ï¿½ï¿½".getBytes());
+					}
+				} catch (SQLException | IOException e) {
+					try {
+						os.write(("ï¿½Þ¸ï¿½Ê§ï¿½Ü£ï¿½" + e.getMessage()).getBytes());
+					} catch (IOException e1) {
+						e1.printStackTrace();
+					}
+				} finally {
+					JdbcUtils.closeResultSet(rs);
+					JdbcUtils.closeConnection(conn);
+				}
 			}
-			// System.out.println(str);
-			// ¡¾2¡¿È»ºó½«ÖÐÀ¨ºÅµÄÄÚÈÝ°´¶ººÅ·Ö¸ô
-			String[] str2 = str.split(",");
-			// ÒÔ¼üÖµ¶ÔÐÎÊ½´æ´¢
-			for (String string : str2) {
-				// ¡¾3¡¿È»ºó°´ÕÕ¡°=¡±·Ö¸ô
-				String[] str3 = string.split("=");
-				map.put(str3[0], str3[1]);
+		};
+		new Thread(task).start();
+	}
+	
+	// É¾ï¿½ï¿½ï¿½ï¿½Ô±
+	public void deleteEmployee(OutputStream os, String employeeId) {
+		Runnable task = new Runnable() {
+			@Override
+			public void run() {
+				Connection conn = JdbcUtils.getConnection();
+				PreparedStatement pstmt = null;
+				ResultSet rs = null;
+				
+				try {
+					// ï¿½ï¿½ï¿½È¼ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½
+					String checkSql = "select * from employee where employeeId=?";
+					pstmt = conn.prepareStatement(checkSql);
+					pstmt.setString(1, employeeId);
+					rs = pstmt.executeQuery();
+					
+					if (!rs.next()) {
+						os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½".getBytes());
+						return;
+					}
+					
+					// É¾ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½Ú¼ï¿½Â¼
+					String deleteClockSql = "delete from clock where employeeId=?";
+					pstmt = conn.prepareStatement(deleteClockSql);
+					pstmt.setString(1, employeeId);
+					pstmt.executeUpdate();
+					
+					// É¾ï¿½ï¿½adminï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô±
+					String deleteAdminSql = "delete from admin where adminId=?";
+					pstmt = conn.prepareStatement(deleteAdminSql);
+					pstmt.setString(1, employeeId);
+					pstmt.executeUpdate();
+					
+					// É¾ï¿½ï¿½ï¿½ï¿½Ô±
+					String deleteEmployeeSql = "delete from employee where employeeId=?";
+					pstmt = conn.prepareStatement(deleteEmployeeSql);
+					pstmt.setString(1, employeeId);
+					
+					int ret = pstmt.executeUpdate();
+					if (ret > 0) {
+						os.write("É¾ï¿½ï¿½ï¿½ï¿½Ô±ï¿½É¹ï¿½ï¿½ï¿½".getBytes());
+					} else {
+						os.write("É¾ï¿½ï¿½Ê§ï¿½ï¿½".getBytes());
+					}
+				} catch (SQLException | IOException e) {
+					try {
+						os.write(("É¾ï¿½ï¿½Ê§ï¿½Ü£ï¿½" + e.getMessage()).getBytes());
+					} catch (IOException e1) {
+						e1.printStackTrace();
+					}
+				} finally {
+					JdbcUtils.closeResultSet(rs);
+					JdbcUtils.closeConnection(conn);
+				}
 			}
-			// System.out.println(map);
-			return map;
+		};
+		new Thread(task).start();
+	}
+	
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô±
+	public void batchImportEmployee(OutputStream os, String batchInfo) {
+		Runnable task = new Runnable() {
+			@Override
+			public void run() {
+				Connection conn = JdbcUtils.getConnection();
+				PreparedStatement pstmt = null;
+				ResultSet rs = null;
+				
+				try {
+					// ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½Ê½: ï¿½ï¿½Ô±ID|ï¿½ï¿½ï¿½ï¿½|ï¿½Ëºï¿½|ï¿½ï¿½ï¿½ï¿½|Ö°Î»|Ð½Ë®|ï¿½ï¿½Ö°ï¿½ï¿½ï¿½ï¿½|ï¿½ï¿½ï¿½ï¿½&ï¿½ï¿½Ô±ID|ï¿½ï¿½ï¿½ï¿½|ï¿½Ëºï¿½|ï¿½ï¿½ï¿½ï¿½|Ö°Î»|Ð½Ë®|ï¿½ï¿½Ö°ï¿½ï¿½ï¿½ï¿½|ï¿½ï¿½ï¿½ï¿½
+					String[] employees = batchInfo.split("&");
+					int successCount = 0;
+					int failCount = 0;
+					StringBuilder failDetails = new StringBuilder();
+					
+					for (String empInfo : employees) {
+						String[] fields = empInfo.split("\\|");
+						if (fields.length != 8) {
+							failCount++;
+							failDetails.append("ï¿½ï¿½ï¿½Ý¸ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½").append(";");
+							continue;
+						}
+						
+						String employeeId = fields[0].trim();
+						String employeeName = fields[1].trim();
+						String employeeAccount = fields[2].trim();
+						String employeePwd = fields[3].trim();
+						String position = fields[4].trim();
+						String salary = fields[5].trim();
+						String workDate = fields[6].trim();
+						String capacity = fields[7].trim();
+						
+						try {
+							// ï¿½ï¿½ï¿½éµ±Ç°Ô±ï¿½ï¿½IDï¿½Ç·ï¿½ï¿½Ñ´ï¿½ï¿½ï¿½
+							String checkIdSql = "select * from employee where employeeId=?";
+							pstmt = conn.prepareStatement(checkIdSql);
+							pstmt.setString(1, employeeId);
+							rs = pstmt.executeQuery();
+							if (rs.next()) {
+								failCount++;
+								failDetails.append(employeeId).append("(IDï¿½ï¿½ï¿½ï¿½)").append(";");
+								continue;
+							}
+							
+							// ï¿½ï¿½ï¿½éµ±Ç°ï¿½Ëºï¿½ï¿½Ç·ï¿½ï¿½Ñ±ï¿½Ê¹ï¿½ï¿½
+							String checkAccountSql = "select * from employee where employeeAccount=?";
+							pstmt = conn.prepareStatement(checkAccountSql);
+							pstmt.setString(1, employeeAccount);
+							rs = pstmt.executeQuery();
+							if (rs.next()) {
+								failCount++;
+								failDetails.append(employeeId).append("(ï¿½Ëºï¿½ï¿½ï¿½ï¿½ï¿½)").append(";");
+								continue;
+							}
+							
+							// ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½
+							String insertSql = "insert into employee values(?,?,?,?,?,?,?,?)";
+							pstmt = conn.prepareStatement(insertSql);
+							pstmt.setString(1, employeeId);
+							pstmt.setString(2, employeeName);
+							pstmt.setString(3, employeeAccount);
+							pstmt.setString(4, employeePwd);
+							pstmt.setString(5, position);
+							pstmt.setString(6, salary);
+							pstmt.setString(7, workDate);
+							pstmt.setString(8, capacity);
+							
+							int ret = pstmt.executeUpdate();
+							if (ret > 0) {
+								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½Í¬Ê±ï¿½ï¿½ï¿½ï¿½adminï¿½ï¿½
+								if (capacity.equals("ï¿½ï¿½ï¿½ï¿½Ô±")) {
+									String adminSql = "insert into admin values(?,?,?)";
+									pstmt = conn.prepareStatement(adminSql);
+									pstmt.setString(1, employeeId);
+									pstmt.setString(2, employeeName);
+									pstmt.setString(3, employeePwd);
+									pstmt.executeUpdate();
+								}
+								successCount++;
+							} else {
+								failCount++;
+								failDetails.append(employeeId).append(";");
+							}
+						} catch (SQLException e) {
+							failCount++;
+							failDetails.append(employeeId).append("(").append(e.getMessage()).append(");");
+						}
+					}
+					
+					String result = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" + employees.length + "ï¿½ï¿½,ï¿½É¹ï¿½" + successCount + "ï¿½ï¿½,Ê§ï¿½ï¿½" + failCount + "ï¿½ï¿½";
+					if (failCount > 0) {
+						result += ",Ê§ï¿½ï¿½ï¿½ï¿½Ï¸:" + failDetails.toString();
+					}
+					os.write(result.getBytes());
+					
+				} catch (IOException e) {
+					e.printStackTrace();
+				} finally {
+					JdbcUtils.closeResultSet(rs);
+					JdbcUtils.closeConnection(conn);
+				}
+			}
+		};
+		new Thread(task).start();
+	}
+	
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	public void exportAttendanceReport(OutputStream os, String queryInfo) {
+		Runnable task = new Runnable() {
+			@Override
+			public void run() {
+				Connection conn = JdbcUtils.getConnection();
+				PreparedStatement pstmt = null;
+				ResultSet rs = null;
+				
+				try {
+					String[] arr = queryInfo.split(",");
+					String e_name = arr[0];
+					String month = arr[1];
+					
+					// ï¿½ï¿½È¡Ô±ï¿½ï¿½ID
+					String idSql = "select employeeId from employee where employeeName=?";
+					pstmt = conn.prepareStatement(idSql);
+					pstmt.setString(1, e_name);
+					rs = pstmt.executeQuery();
+					
+					if (!rs.next()) {
+						os.write("ï¿½ï¿½Ñ¯Ê§ï¿½Ü£ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½".getBytes());
+						return;
+					}
+					String e_id = rs.getString("employeeId");
+					
+					// ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
+					String allSql = "select wk.dayDate,employeeId,workUp,workUpStatus,workDown,workDownStatus " +
+							"from (select * from worksheet where dayDate like ?) wk " +
+							"left join (select * from clock where employeeId=?) ck on wk.dayDate = ck.dayDate " +
+							"order by wk.dayDate";
+					pstmt = conn.prepareStatement(allSql);
+					pstmt.setString(1, month + "%");
+					pstmt.setString(2, e_id);
+					rs = pstmt.executeQuery();
+					
+					// ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½
+					StringBuilder report = new StringBuilder();
+					report.append("========================================\n");
+					report.append("        ï¿½ï¿½ï¿½ï¿½ÏµÍ³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½        \n");
+					report.append("========================================\n");
+					report.append("Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:").append(e_name).append("\n");
+					report.append("Ô±ï¿½ï¿½ID:").append(e_id).append("\n");
+					report.append("ï¿½ï¿½Ñ¯ï¿½Â·ï¿½:").append(month).append("\n");
+					report.append("ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½:").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date())).append("\n");
+					report.append("========================================\n");
+					report.append(String.format("%-12s %-8s %-8s %-8s %-8s\n", "ï¿½ï¿½ï¿½ï¿½", "ï¿½Ï°ï¿½Ê±ï¿½ï¿½", "ï¿½Ï°ï¿½×´Ì¬", "ï¿½Â°ï¿½Ê±ï¿½ï¿½", "ï¿½Â°ï¿½×´Ì¬"));
+					report.append("----------------------------------------\n");
+					
+					int lateCount = 0;
+					int earlyCount = 0;
+					int absentCount = 0;
+					int normalCount = 0;
+					
+					while (rs.next()) {
+						String dayDate = rs.getString("dayDate");
+						String workUp = rs.getString("workUp");
+						String workUpStatus = rs.getString("workUpStatus");
+						String workDown = rs.getString("workDown");
+						String workDownStatus = rs.getString("workDownStatus");
+						
+						if (workUp == null) workUp = "--";
+						if (workUpStatus == null) workUpStatus = "--";
+						if (workDown == null) workDown = "--";
+						if (workDownStatus == null) workDownStatus = "--";
+						
+						report.append(String.format("%-12s %-8s %-8s %-8s %-8s\n", 
+								dayDate, workUp, workUpStatus, workDown, workDownStatus));
+						
+						// Í³ï¿½ï¿½
+						if ("ï¿½Ùµï¿½".equals(workUpStatus)) lateCount++;
+						if ("ï¿½ï¿½ï¿½ï¿½".equals(workDownStatus)) earlyCount++;
+						if ("ï¿½ï¿½ï¿½ï¿½".equals(workUpStatus) || "ï¿½ï¿½ï¿½ï¿½".equals(workDownStatus)) absentCount++;
+						if ("ï¿½ï¿½ï¿½ï¿½".equals(workUpStatus) && "ï¿½ï¿½ï¿½ï¿½".equals(workDownStatus)) normalCount++;
+					}
+					
+					report.append("========================================\n");
+					report.append("Í³ï¿½ï¿½ï¿½ï¿½Ï¢:\n");
+					report.append("  ï¿½ï¿½ï¿½ï¿½:").append(lateCount).append("ï¿½ï¿½\n");
+					report.append("  ï¿½ï¿½ï¿½ï¿½:").append(earlyCount).append("ï¿½ï¿½\n");
+					report.append("  ï¿½ï¿½ï¿½ï¿½:").append(absentCount).append("ï¿½ï¿½\n");
+					report.append("  ï¿½ï¿½ï¿½ï¿½:").append(normalCount).append("ï¿½ï¿½\n");
+					report.append("========================================\n");
+					
+					// ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½
+					String fileName = "Attendance_Report_" + e_name + "_" + month + ".txt";
+					try {
+						java.io.FileWriter fw = new java.io.FileWriter(fileName);
+						fw.write(report.toString());
+						fw.close();
+						os.write(("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä³É¹ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½:" + fileName).getBytes("UTF-8"));
+					} catch (IOException e) {
+						os.write(("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä³É¹ï¿½ï¿½ï¿½\n" + report.toString()).getBytes("UTF-8"));
+					}
+					
+				} catch (SQLException | IOException e) {
+					try {
+						os.write(("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê§ï¿½Ü£ï¿½" + e.getMessage()).getBytes());
+					} catch (IOException e1) {
+						e1.printStackTrace();
+					}
+				} finally {
+					JdbcUtils.closeResultSet(rs);
+					JdbcUtils.closeConnection(conn);
+				}
+			}
+		};
+		new Thread(task).start();
+	}
+
+	public HashMap<String, String> spiltEmplyeeInfo(String e_info) {
+		HashMap<String, String> map = new HashMap<String, String>();
+		String str = null;
+		// System.out.println(e_info);
+		// ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½
+		Pattern pattern = Pattern.compile("(\\[[^\\]]*\\])");
+		Matcher matcher = pattern.matcher(e_info);
+		while (matcher.find()) {
+			str = matcher.group().substring(1, matcher.group().length() - 1);
 		}
+		// System.out.println(str);
+		// ï¿½ï¿½2ï¿½ï¿½È»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Åµï¿½ï¿½ï¿½ï¿½Ý°ï¿½ï¿½ï¿½ï¿½Å·Ö¸ï¿½
+		String[] str2 = str.split(",");
+		// ï¿½Ô¼ï¿½Öµï¿½ï¿½ï¿½ï¿½Ê½ï¿½æ´¢
+		for (String string : str2) {
+			// ï¿½ï¿½3ï¿½ï¿½È»ï¿½ï¿½ï¿½Õ¡ï¿½=ï¿½ï¿½ï¿½Ö¸ï¿½
+			String[] str3 = string.split("=");
+			map.put(str3[0], str3[1]);
+		}
+		// System.out.println(map);
+		return map;
+	}
 }
